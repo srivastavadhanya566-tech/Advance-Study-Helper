@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Helper</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Study Helper</h1>
+    <p>Notes, flashcards and keyword analytics</p>
+  </header>
+
+  <main>
+    <section class="console">
+      <div class="console-bar">
+        <span>Session</span>
+        <span id="status" class="status">connecting</span>
+      </div>
+      <pre id="output"></pre>
+      <form id="input-form">
+        <input id="command" type="text" placeholder="Type a note or command, then press Enter" autocomplete="off" autofocus>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+
+    <aside>
+      <div class="panel">
+        <h2>Folder</h2>
+        <form id="folder-form">
+          <input id="folder-name" type="text" placeholder="e.g. Physics" autocomplete="off">
+          <button type="submit">Create / switch</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2>Actions</h2>
+        <button class="action" data-send="review">Review flashcards</button>
+        <button class="action alt" data-send="">Show answer / next (Enter)</button>
+        <button class="action" data-send="analytics">Analytics chart</button>
+        <button class="action muted" data-send="exit">Exit</button>
+      </div>
+
+      <div class="panel">
+        <h2>Tip</h2>
+        <p>Write <code>term - definition</code> to save a note and create a flashcard.</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
