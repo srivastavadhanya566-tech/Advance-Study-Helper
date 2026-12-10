@@ -1,0 +1,2 @@
+Welcome to Study Helper
+arrays do : contiguous memory allocation

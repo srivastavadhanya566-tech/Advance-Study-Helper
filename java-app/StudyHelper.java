@@ -3,7 +3,7 @@ import java.util.ArrayList;
 import java.io.File;         
 import java.io.FileWriter;  
 import java.io.IOException;
-import java.sql.*;
+//import java.sql.*;
 
 public class StudyHelper {
     public static void main(String[] args) {
@@ -44,6 +44,7 @@ public class StudyHelper {
                 }catch(IOException e){
                     System.out.println("Error Reading Flashcards");
                 }
+                continue; // FIX 2: stop here so "review" is not saved as a note
             }
             if (usernotes.trim().isEmpty()) {
                 continue;
@@ -86,6 +87,11 @@ public class StudyHelper {
             
                 System.out.println("Processing Your Notes...");
                 String currentFolder = Foldername.isEmpty() ? "General" : Foldername;
+                // FIX 1: create the folder automatically if it doesn't exist yet
+                File notesFolder = new File(currentFolder);
+                if (!notesFolder.exists()) {
+                    notesFolder.mkdir();
+                }
                 try{
                     FileWriter notes= new FileWriter(currentFolder + "/notes.txt",true);
                     notes.write(usernotes+"\n");
@@ -152,4 +158,4 @@ public class StudyHelper {
         }
         sc.close();
     }
-} 
+}

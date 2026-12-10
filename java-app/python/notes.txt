@@ -1,0 +1,2 @@
+the name of python is based on a british comedy series
+Python tuples are immutable

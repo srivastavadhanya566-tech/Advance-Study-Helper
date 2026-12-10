@@ -1,0 +1,3 @@
+Q:capital of japan|A:tokyo
+Q:C in CH4 is|A:CARBON
+Q:arrays do|A:contiguous memory allocation
